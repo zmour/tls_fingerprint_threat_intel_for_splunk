@@ -1,0 +1,599 @@
+<dashboard version="2" theme="dark">
+  <label>Guide</label>
+  <description>Known-bad TLS fingerprints, matched in your network data.</description>
+  <definition><![CDATA[
+{
+  "title": "Guide",
+  "description": "Known-bad TLS fingerprints, matched in your network data.",
+  "dataSources": {},
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#FB718566",
+        "rx": 12,
+        "strokeWidth": 1
+      }
+    },
+    "viz_2": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/app.png",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_3": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Guide\nKnown-bad TLS fingerprints, matched in your network data.",
+        "fontColor": "#E6E9EE"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_5": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**How it works**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_6": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "1. *update intel feeds* (daily, enabled) pulls the feeds of `tls_fingerprint_intel.conf` into the KV store *tlsfp_intel*: abuse.ch SSLBL JA3 by default.\n2. `| tlsfpmatch` finds the fingerprint fields of each event (Zeek, Suricata, Corelight, Arkime, ECS names), decodes JA4 and adds the intel match.\n3. *malicious fingerprint seen* (every 15 minutes, enabled) raises the connections whose fingerprint is listed as malware or tool.",
+        "fontColor": "#9AA3AF",
+        "fontSize": "small"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_8": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Data**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_9": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "The macro `tlsfp_events` finds events with a fingerprint field in every index you can read. Narrow it to your TLS sources for speed, e.g. `index=zeek sourcetype=zeek:ssl`.",
+        "fontColor": "#9AA3AF",
+        "fontSize": "small"
+      }
+    },
+    "viz_10": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_11": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Feeds**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_12": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Add a stanza `[feed:<name>]` with url, kind, format (sslbl, csv or json), fingerprint_field and label_field (csv/json), category, optional proxy_url. Check each feed's licence before enabling it. Outbound HTTPS from the search head is required.",
+        "fontColor": "#9AA3AF",
+        "fontSize": "small"
+      }
+    },
+    "viz_13": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_14": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Commands**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "```\n`tlsfp_events` earliest=-24h | tlsfpmatch | where tlsfp_category=\"malware\"\n| tlsfp action=update\n| tlsfp action=add kind=ja4 fingerprint=<fp> label=\"Implant\" category=tool\n```",
+        "fontColor": "#9AA3AF",
+        "fontSize": "small"
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_17": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Alerts**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_18": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Add an e-mail, Microsoft Teams (webhook alert action) or ServiceNow (event or incident, Splunk Add-on for ServiceNow) action, then enable.",
+        "fontColor": "#9AA3AF",
+        "fontSize": "small"
+      }
+    },
+    "tab_0_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/home.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Overview**](/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "tab_1_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/shield.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Intel store**](/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "tab_2_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#FB7185",
+        "fillOpacity": 0.95,
+        "strokeColor": "#FB7185",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/book_on.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Guide**](/app/tls_fingerprint_threat_intel_for_splunk/guide)",
+        "fontColor": "#101418",
+        "fontSize": "small"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 908,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "backgroundImage": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/bg.svg",
+        "sizeType": "cover",
+        "x": 0,
+        "y": 0
+      }
+    },
+    "structure": [
+      {
+        "item": "tab_0_bg",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_0_icon",
+        "type": "block",
+        "position": {
+          "x": 22,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_0_label",
+        "type": "block",
+        "position": {
+          "x": 52,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_1_bg",
+        "type": "block",
+        "position": {
+          "x": 218,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_1_icon",
+        "type": "block",
+        "position": {
+          "x": 230,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_1_label",
+        "type": "block",
+        "position": {
+          "x": 260,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_2_bg",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_2_icon",
+        "type": "block",
+        "position": {
+          "x": 438,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_2_label",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 80,
+          "w": 1392,
+          "h": 96
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 42,
+          "y": 96,
+          "w": 64,
+          "h": 64
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 120,
+          "y": 94,
+          "w": 760,
+          "h": 72
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 192,
+          "w": 688,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 202,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 236,
+          "w": 664,
+          "h": 164
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 728,
+          "y": 192,
+          "w": 688,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 742,
+          "y": 202,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 740,
+          "y": 236,
+          "w": 664,
+          "h": 164
+        }
+      },
+      {
+        "item": "viz_10",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 428,
+          "w": 688,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 438,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 472,
+          "w": 664,
+          "h": 164
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 728,
+          "y": 428,
+          "w": 688,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_14",
+        "type": "block",
+        "position": {
+          "x": 742,
+          "y": 438,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 740,
+          "y": 472,
+          "w": 664,
+          "h": 164
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 664,
+          "w": 688,
+          "h": 220
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 674,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_18",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 708,
+          "w": 664,
+          "h": 164
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time"
+    ]
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>

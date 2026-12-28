@@ -1,0 +1,6 @@
+<nav search_view="search" color="#FB7185">
+    <view name="tls_fingerprint_overview" default="true"/>
+    <view name="tls_fingerprint_intel"/>
+    <view name="guide"/>
+    <view name="search"/>
+</nav>

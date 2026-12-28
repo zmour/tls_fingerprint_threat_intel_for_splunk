@@ -1,0 +1,32 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[commands/tlsfp]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+[commands/tlsfpmatch]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+[collections/tlsfp_intel]
+access = read : [ admin, sc_admin, ess_admin, ess_analyst, power ], write : [ admin, sc_admin, ess_admin, ess_analyst, power ]
+
+[transforms/tlsfp_intel]
+access = read : [ admin, sc_admin, ess_admin, ess_analyst, power ], write : [ admin, sc_admin ]
+export = system
+
+[macros]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system
+
+[savedsearches]
+access = read : [ * ], write : [ admin, sc_admin ]
+
+[views]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[visualizations/flowmap]
+export = system

@@ -1,0 +1,850 @@
+<dashboard version="2" theme="dark">
+  <label>Intel store</label>
+  <description>Feeds, sources and your own entries. Add a fingerprint you met in an investigation; it is matched from the next search on.</description>
+  <definition><![CDATA[
+{
+  "title": "Intel store",
+  "description": "Feeds, sources and your own entries. Add a fingerprint you met in an investigation; it is matched from the next search on.",
+  "dataSources": {
+    "ds_6": {
+      "type": "ds.search",
+      "name": "ds_6",
+      "options": {
+        "query": "| tlsfp action=add kind=$kind$ fingerprint=\"$fp$\" label=\"$lbl$\" category=$cat$ dryrun=$dryrun$ | table tlsfp_status kind fingerprint label category source"
+      }
+    },
+    "ds_10": {
+      "type": "ds.search",
+      "name": "ds_10",
+      "options": {
+        "query": "| tlsfp action=stats | eval updated=strftime(updated,\"%Y-%m-%d %H:%M\") | table source kind category count updated"
+      }
+    },
+    "ds_14": {
+      "type": "ds.search",
+      "name": "ds_14",
+      "options": {
+        "query": "| tlsfp action=feeds | table name kind format category url disabled"
+      }
+    },
+    "ds_18": {
+      "type": "ds.search",
+      "name": "ds_18",
+      "options": {
+        "query": "| tlsfp action=list | eval updated=strftime(updated,\"%Y-%m-%d\") | table kind fingerprint label category source first_seen updated"
+      }
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#FB718566",
+        "rx": 12,
+        "strokeWidth": 1
+      }
+    },
+    "viz_2": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/app.png",
+        "preserveAspectRatio": true
+      }
+    },
+    "viz_3": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "## Intel store\nFeeds, sources and your own entries. Add a fingerprint you met in an investigation; it is matched from the next search on.",
+        "fontColor": "#E6E9EE"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_5": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Result**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "transparent",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRows)",
+          "headerBackgroundColor": "#171A20",
+          "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+        },
+        "count": 20,
+        "showInternalFields": false
+      },
+      "dataSources": {
+        "primary": "ds_6"
+      },
+      "context": {
+        "tableAltRows": [
+          "#171A20",
+          "#1B1F26"
+        ],
+        "tableRowColorMaxContrast": {
+          "colors": [
+            "#E6E9EE",
+            "#0E1014"
+          ]
+        }
+      }
+    },
+    "viz_8": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_9": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Sources**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_11": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "transparent",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRows)",
+          "headerBackgroundColor": "#171A20",
+          "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+        },
+        "count": 20,
+        "showInternalFields": false,
+        "columnFormat": {
+          "category": {
+            "rowBackgroundColors": "> table | seriesByName(\"category\") | matchValue(categoryBadge)",
+            "rowColors": "> table | seriesByName(\"category\") | matchValue(categoryBadgeText)"
+          }
+        }
+      },
+      "dataSources": {
+        "primary": "ds_10"
+      },
+      "context": {
+        "tableAltRows": [
+          "#171A20",
+          "#1B1F26"
+        ],
+        "tableRowColorMaxContrast": {
+          "colors": [
+            "#E6E9EE",
+            "#0E1014"
+          ]
+        },
+        "categoryBadge": [
+          {
+            "match": "malware",
+            "value": "#DC4E4133"
+          },
+          {
+            "match": "tool",
+            "value": "#F1813F33"
+          },
+          {
+            "match": "suspicious",
+            "value": "#F8BE3433"
+          },
+          {
+            "match": "benign",
+            "value": "#53A05133"
+          },
+          {
+            "value": "transparent"
+          }
+        ],
+        "categoryBadgeText": [
+          {
+            "match": "malware",
+            "value": "#DC4E41"
+          },
+          {
+            "match": "tool",
+            "value": "#F1813F"
+          },
+          {
+            "match": "suspicious",
+            "value": "#F8BE34"
+          },
+          {
+            "match": "benign",
+            "value": "#53A051"
+          },
+          {
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "viz_12": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_13": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Feeds**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_15": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "transparent",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRows)",
+          "headerBackgroundColor": "#171A20",
+          "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+        },
+        "count": 20,
+        "showInternalFields": false
+      },
+      "dataSources": {
+        "primary": "ds_14"
+      },
+      "context": {
+        "tableAltRows": [
+          "#171A20",
+          "#1B1F26"
+        ],
+        "tableRowColorMaxContrast": {
+          "colors": [
+            "#E6E9EE",
+            "#0E1014"
+          ]
+        }
+      }
+    },
+    "viz_16": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "strokeColor": "#2A2F38",
+        "rx": 10,
+        "strokeWidth": 1
+      }
+    },
+    "viz_17": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "**Intel entries**",
+        "fontColor": "#E6E9EE",
+        "fontSize": "small"
+      }
+    },
+    "viz_19": {
+      "type": "splunk.table",
+      "options": {
+        "backgroundColor": "transparent",
+        "tableFormat": {
+          "rowBackgroundColors": "> table | seriesByIndex(0) | pick(tableAltRows)",
+          "headerBackgroundColor": "#171A20",
+          "rowColors": "> rowBackgroundColors | maxContrast(tableRowColorMaxContrast)"
+        },
+        "count": 20,
+        "showInternalFields": false,
+        "columnFormat": {
+          "category": {
+            "rowBackgroundColors": "> table | seriesByName(\"category\") | matchValue(categoryBadge)",
+            "rowColors": "> table | seriesByName(\"category\") | matchValue(categoryBadgeText)"
+          }
+        }
+      },
+      "dataSources": {
+        "primary": "ds_18"
+      },
+      "context": {
+        "tableAltRows": [
+          "#171A20",
+          "#1B1F26"
+        ],
+        "tableRowColorMaxContrast": {
+          "colors": [
+            "#E6E9EE",
+            "#0E1014"
+          ]
+        },
+        "categoryBadge": [
+          {
+            "match": "malware",
+            "value": "#DC4E4133"
+          },
+          {
+            "match": "tool",
+            "value": "#F1813F33"
+          },
+          {
+            "match": "suspicious",
+            "value": "#F8BE3433"
+          },
+          {
+            "match": "benign",
+            "value": "#53A05133"
+          },
+          {
+            "value": "transparent"
+          }
+        ],
+        "categoryBadgeText": [
+          {
+            "match": "malware",
+            "value": "#DC4E41"
+          },
+          {
+            "match": "tool",
+            "value": "#F1813F"
+          },
+          {
+            "match": "suspicious",
+            "value": "#F8BE34"
+          },
+          {
+            "match": "benign",
+            "value": "#53A051"
+          },
+          {
+            "value": "#E6E9EE"
+          }
+        ]
+      }
+    },
+    "tab_0_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/home.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_0_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Overview**](/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_overview)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    },
+    "tab_1_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#FB7185",
+        "fillOpacity": 0.95,
+        "strokeColor": "#FB7185",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/shield_on.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_1_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Intel store**](/app/tls_fingerprint_threat_intel_for_splunk/tls_fingerprint_intel)",
+        "fontColor": "#101418",
+        "fontSize": "small"
+      }
+    },
+    "tab_2_bg": {
+      "type": "splunk.rectangle",
+      "options": {
+        "fillColor": "#171A20",
+        "fillOpacity": 1,
+        "strokeColor": "#2A2F38",
+        "rx": 8
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_icon": {
+      "type": "splunk.image",
+      "options": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/icons/book.svg"
+      },
+      "eventHandlers": [
+        {
+          "type": "drilldown.customUrl",
+          "options": {
+            "url": "/app/tls_fingerprint_threat_intel_for_splunk/guide",
+            "newTab": false
+          }
+        }
+      ]
+    },
+    "tab_2_label": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "[**Guide**](/app/tls_fingerprint_threat_intel_for_splunk/guide)",
+        "fontColor": "#C9CED6",
+        "fontSize": "small"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    },
+    "input_kind": {
+      "type": "input.dropdown",
+      "title": "Kind",
+      "options": {
+        "token": "kind",
+        "defaultValue": "ja4",
+        "items": [
+          {
+            "label": "JA3",
+            "value": "ja3"
+          },
+          {
+            "label": "JA3S",
+            "value": "ja3s"
+          },
+          {
+            "label": "JA4",
+            "value": "ja4"
+          },
+          {
+            "label": "JA4S",
+            "value": "ja4s"
+          },
+          {
+            "label": "JA4H",
+            "value": "ja4h"
+          },
+          {
+            "label": "JA4X",
+            "value": "ja4x"
+          }
+        ]
+      }
+    },
+    "input_fp": {
+      "type": "input.text",
+      "title": "Fingerprint",
+      "options": {
+        "token": "fp",
+        "defaultValue": ""
+      }
+    },
+    "input_lbl": {
+      "type": "input.text",
+      "title": "Label",
+      "options": {
+        "token": "lbl",
+        "defaultValue": ""
+      }
+    },
+    "input_cat": {
+      "type": "input.dropdown",
+      "title": "Category",
+      "options": {
+        "token": "cat",
+        "defaultValue": "malware",
+        "items": [
+          {
+            "label": "malware",
+            "value": "malware"
+          },
+          {
+            "label": "tool",
+            "value": "tool"
+          },
+          {
+            "label": "suspicious",
+            "value": "suspicious"
+          },
+          {
+            "label": "benign",
+            "value": "benign"
+          }
+        ]
+      }
+    },
+    "input_dryrun": {
+      "type": "input.dropdown",
+      "title": "Mode",
+      "options": {
+        "token": "dryrun",
+        "defaultValue": "true",
+        "items": [
+          {
+            "label": "Preview (dry run)",
+            "value": "true"
+          },
+          {
+            "label": "Apply",
+            "value": "false"
+          }
+        ]
+      }
+    }
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {
+            "earliest": "$global_time.earliest$",
+            "latest": "$global_time.latest$"
+          }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "absolute",
+    "options": {
+      "width": 1440,
+      "height": 1128,
+      "display": "auto",
+      "backgroundColor": "#0E1014",
+      "backgroundImage": {
+        "src": "/static/app/tls_fingerprint_threat_intel_for_splunk/bg.svg",
+        "sizeType": "cover",
+        "x": 0,
+        "y": 0
+      },
+      "submitButton": true,
+      "submitOnDashboardLoad": false
+    },
+    "structure": [
+      {
+        "item": "tab_0_bg",
+        "type": "block",
+        "position": {
+          "x": 10,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_0_icon",
+        "type": "block",
+        "position": {
+          "x": 22,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_0_label",
+        "type": "block",
+        "position": {
+          "x": 52,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_1_bg",
+        "type": "block",
+        "position": {
+          "x": 218,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_1_icon",
+        "type": "block",
+        "position": {
+          "x": 230,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_1_label",
+        "type": "block",
+        "position": {
+          "x": 260,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "tab_2_bg",
+        "type": "block",
+        "position": {
+          "x": 426,
+          "y": 12,
+          "w": 200,
+          "h": 44
+        }
+      },
+      {
+        "item": "tab_2_icon",
+        "type": "block",
+        "position": {
+          "x": 438,
+          "y": 22,
+          "w": 24,
+          "h": 24
+        }
+      },
+      {
+        "item": "tab_2_label",
+        "type": "block",
+        "position": {
+          "x": 468,
+          "y": 21,
+          "w": 152,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 80,
+          "w": 1392,
+          "h": 96
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 42,
+          "y": 96,
+          "w": 64,
+          "h": 64
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 120,
+          "y": 94,
+          "w": 760,
+          "h": 72
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 192,
+          "w": 1392,
+          "h": 160
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 202,
+          "w": 1364,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 236,
+          "w": 1368,
+          "h": 104
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 368,
+          "w": 688,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 378,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_11",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 412,
+          "w": 664,
+          "h": 244
+        }
+      },
+      {
+        "item": "viz_12",
+        "type": "block",
+        "position": {
+          "x": 728,
+          "y": 368,
+          "w": 688,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_13",
+        "type": "block",
+        "position": {
+          "x": 742,
+          "y": 378,
+          "w": 660,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_15",
+        "type": "block",
+        "position": {
+          "x": 740,
+          "y": 412,
+          "w": 664,
+          "h": 244
+        }
+      },
+      {
+        "item": "viz_16",
+        "type": "block",
+        "position": {
+          "x": 24,
+          "y": 684,
+          "w": 1392,
+          "h": 420
+        }
+      },
+      {
+        "item": "viz_17",
+        "type": "block",
+        "position": {
+          "x": 38,
+          "y": 694,
+          "w": 1364,
+          "h": 30
+        }
+      },
+      {
+        "item": "viz_19",
+        "type": "block",
+        "position": {
+          "x": 36,
+          "y": 728,
+          "w": 1368,
+          "h": 364
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time",
+      "input_kind",
+      "input_fp",
+      "input_lbl",
+      "input_cat",
+      "input_dryrun"
+    ]
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[
+{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}
+  ]]></meta>
+</dashboard>
